@@ -19,6 +19,13 @@ then
     echo "Added new user: $USERNAME"
   fi
   echo "Welcome, $USERNAME! It looks like this is your first time here."
+
+#if username exist
+else
+  GAME_PLAYED=$($PSQL "SELECT COUNT(game_id) from games JOIN users USING (user_id) WHERE username = '$USERNAME'")
+  BEST_GAME=$($PSQL "SELECT MIN(number_of_guesses) from games JOIN users USING (user_id) WHERE username = '$USERNAME'")
+  echo "Welcome back, $USERNAME! You have played $GAME_PLAYED games, and your best game took $BEST_GAME guesses."
+
 fi
 
 #generate secret number
