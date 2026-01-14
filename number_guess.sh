@@ -14,10 +14,10 @@ if [[ -z $USERNAME_RESULT ]]
 then
   #insert username
   USERNAME_INSERT_RESULT=$($PSQL "INSERT INTO users(username) VALUES('$USERNAME')")
-  if [[ $USERNAME_INSERT_RESULT == "INSERT 0 1" ]]
-  then
-    echo "Added new user: $USERNAME"
-  fi
+  # if [[ $USERNAME_INSERT_RESULT == "INSERT 0 1" ]]
+  # then
+  #   echo "Added new user: $USERNAME"
+  # fi
   echo "Welcome, $USERNAME! It looks like this is your first time here."
 
 #if username exist
@@ -25,11 +25,11 @@ else
   GAME_PLAYED=$($PSQL "SELECT COUNT(game_id) from games JOIN users USING (user_id) WHERE username = '$USERNAME'")
   BEST_GAME=$($PSQL "SELECT MIN(number_of_guesses) from games JOIN users USING (user_id) WHERE username = '$USERNAME'")
   echo "Welcome back, $USERNAME! You have played $GAME_PLAYED games, and your best game took $BEST_GAME guesses."
-
 fi
 
 #generate secret number
 SECRET_NUMBER=$(( $RANDOM % 1000 + 1 ))
+GUESS_COUNT=0
 
 #guessing loop
 until [[ $GUESS -eq $SECRET_NUMBER ]]
@@ -46,7 +46,7 @@ do
   fi
 
   #add guess count
-  (( GUESS_COUNT ++ ))
+  (( GUESS_COUNT++ ))
 
   #if secret number < guess
   if [[ $SECRET_NUMBER -lt $GUESS ]]
@@ -60,16 +60,14 @@ do
   fi
 done
 
-echo "You guessed it in $GUESS_COUNT tries. The secret number was $SECRET_NUMBER. Nice job!"
-
 #get user_id
 USER_ID=$($PSQL "SELECT user_id from users WHERE username = '$USERNAME'")
 
 #insert game record
 GAME_INSERT_RESULT=$($PSQL "INSERT INTO games(user_id, number_of_guesses) VALUES($USER_ID, $GUESS_COUNT)")
-  if [[ $GAME_INSERT_RESULT == "INSERT 0 1" ]]
-  then
-    echo "New record - User: $USERNAME Count: $GUESS_COUNT"
-  fi
+  # if [[ $GAME_INSERT_RESULT == "INSERT 0 1" ]]
+  # then
+  #   echo "New record - User: $USERNAME Count: $GUESS_COUNT"
+  # fi
 
-
+echo "You guessed it in $GUESS_COUNT tries. The secret number was $SECRET_NUMBER. Nice job!"
