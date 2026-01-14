@@ -60,6 +60,8 @@ do
   fi
 done
 
+echo "You guessed it in $GUESS_COUNT tries. The secret number was $SECRET_NUMBER. Nice job!"
+
 #get user_id
 USER_ID=$($PSQL "SELECT user_id from users WHERE username = '$USERNAME'")
 
@@ -70,5 +72,4 @@ GAME_INSERT_RESULT=$($PSQL "INSERT INTO games(user_id, number_of_guesses) VALUES
     echo "New record - User: $USERNAME Count: $GUESS_COUNT"
   fi
 
-echo "You guessed it in $GUESS_COUNT tries. The secret number was $SECRET_NUMBER. Nice job!"
 
